@@ -5,8 +5,9 @@
 @section('content')
     @php
         $banner = $banners->first();
-        $heroProduct = $featured->first() ?? $newArrivals->first();
-        $heroCollage = $featured->merge($newArrivals)->unique('id')->filter(fn ($p) => $p->images->first())->take(4);
+        $heroPool = $featured->merge($newArrivals)->merge($bestSellers)->merge($heroPool)->unique('id');
+        $heroProduct = $heroPool->first(fn ($p) => $p->images->first()) ?? $heroPool->first();
+        $heroCollage = $heroPool->filter(fn ($p) => $p->images->first())->take(4);
         $useCollage = $heroCollage->count() >= 2;
     @endphp
 
