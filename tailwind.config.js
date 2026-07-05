@@ -34,6 +34,10 @@ export default {
             boxShadow: {
                 luxury: '0 8px 32px rgba(15, 15, 15, 0.08)',
                 pill: '0 4px 24px rgba(15, 15, 15, 0.12)',
+                'luxury-lg': '0 20px 48px rgba(15, 15, 15, 0.16)',
+            },
+            transitionTimingFunction: {
+                luxe: 'cubic-bezier(0.16, 1, 0.3, 1)',
             },
         },
     },

@@ -19,11 +19,18 @@
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-brand-primary focus:text-white focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
 
     <header class="sticky top-0 z-50 bg-brand-bg/90 backdrop-blur-md border-b border-brand-text/5">
-        <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
-            <a href="{{ route('home') }}" class="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary rounded-lg" aria-label="{{ config('store.name') }} home">
+        <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between relative">
+            <a href="{{ route('home') }}" class="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary rounded-lg shrink-0" aria-label="{{ config('store.name') }} home">
                 <svg class="w-5 h-5 text-brand-secondary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5.8 6.3.5-4.8 4.1 1.5 6.2L12 15.9 6.6 18.6l1.5-6.2L3.3 8.3l6.3-.5L12 2z"/></svg>
                 <span class="font-display text-lg font-semibold tracking-[0.15em] uppercase text-brand-text">{{ config('store.name') }}</span>
             </a>
+
+            <nav class="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2" aria-label="Primary">
+                <a href="{{ route('home') }}" class="nav-desktop-link {{ request()->routeIs('home') ? '!text-brand-text' : '' }}">Home</a>
+                <a href="{{ route('products.index') }}" class="nav-desktop-link {{ request()->routeIs('products.*') ? '!text-brand-text' : '' }}">Shop</a>
+                <a href="{{ route('products.index', ['sort' => 'newest']) }}" class="nav-desktop-link">New Arrivals</a>
+                <a href="{{ route('contact') }}" class="nav-desktop-link">Contact</a>
+            </nav>
 
             <div class="flex items-center gap-3">
                 <a href="{{ route('products.index') }}" class="btn-icon-circle hidden sm:flex" aria-label="Shop all watches">
