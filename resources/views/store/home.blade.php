@@ -29,15 +29,11 @@
                 <a href="{{ $banner?->link ?? route('products.index') }}" class="btn-primary">
                     {{ $banner?->button_text ?? 'Shop Collection' }}
                 </a>
-                <div class="hidden md:flex items-center gap-5 text-brand-text/40">
-                    <span class="w-9 h-9 rounded-full border border-brand-text/20 flex items-center justify-center">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </span>
-                    <span class="tracking-[0.4em] text-xs">&rsaquo; &rsaquo; &rsaquo;</span>
-                    <a href="{{ route('products.index') }}" class="w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center hover:bg-brand-accent transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                @if($heroProduct)
+                    <a href="{{ route('products.show', $heroProduct->slug) }}" class="section-link underline-offset-4 hover:underline">
+                        View featured — {{ $heroProduct->name }}
                     </a>
-                </div>
+                @endif
             </div>
         </div>
 
@@ -50,16 +46,6 @@
             <div class="hero-full-media order-1 md:order-2 hero-gradient"></div>
         @endif
 
-        {{-- Mobile swipe hint --}}
-        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-6 text-brand-text/40 md:hidden z-20">
-            <span class="w-8 h-8 rounded-full border border-brand-text/20 flex items-center justify-center bg-white/80">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </span>
-            <span class="tracking-[0.5em] text-xs">&rsaquo; &rsaquo; &rsaquo;</span>
-            <a href="{{ route('products.index') }}" class="w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center hover:bg-brand-accent transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </a>
-        </div>
     </section>
 
     {{-- New Watches --}}
@@ -67,7 +53,7 @@
         <section class="max-w-7xl mx-auto px-5 py-12">
             <div class="flex items-center justify-between mb-6">
                 <h2 class="section-title">New Watches</h2>
-                <a href="{{ route('products.index', ['sort' => 'newest']) }}" class="text-sm text-brand-text/50 hover:text-brand-accent transition">See all</a>
+                <a href="{{ route('products.index', ['sort' => 'newest']) }}" class="section-link">See all</a>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                 @foreach($newArrivals->take(4) as $product)
@@ -83,7 +69,7 @@
         <section class="max-w-7xl mx-auto px-5 pb-12">
             <div class="flex items-center justify-between mb-6">
                 <h2 class="section-title">Collection</h2>
-                <a href="{{ route('products.index') }}" class="text-sm text-brand-text/50 hover:text-brand-accent transition">See all</a>
+                <a href="{{ route('products.index') }}" class="section-link">See all</a>
             </div>
             <a href="{{ route('products.show', $collectionProduct->slug) }}" class="card-luxury flex flex-col md:flex-row overflow-hidden group">
                 <div class="md:w-1/2 aspect-square md:aspect-auto bg-gradient-to-br from-brand-primary to-brand-accent flex items-center justify-center p-10">
@@ -113,7 +99,7 @@
         <section class="max-w-7xl mx-auto px-5 py-12 bg-white/50 rounded-5xl mx-5 mb-8">
             <div class="flex items-center justify-between mb-6 px-2">
                 <h2 class="section-title">Best Sellers</h2>
-                <a href="{{ route('products.index', ['sort' => 'best_selling']) }}" class="text-sm text-brand-text/50 hover:text-brand-accent transition">See all</a>
+                <a href="{{ route('products.index', ['sort' => 'best_selling']) }}" class="section-link">See all</a>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                 @foreach($bestSellers->take(4) as $product)
@@ -128,7 +114,7 @@
             <h2 class="section-title text-center mb-8">Our Brands</h2>
             <div class="flex flex-wrap justify-center gap-4">
                 @foreach($brands as $brand)
-                    <a href="{{ route('products.index', ['brand' => $brand->slug]) }}" class="px-6 py-3 rounded-full bg-white shadow-luxury text-sm font-medium text-brand-text hover:text-brand-accent transition border border-brand-text/5">
+                    <a href="{{ route('products.index', ['brand' => $brand->slug]) }}" class="px-6 py-3 rounded-full bg-white shadow-luxury text-sm font-medium text-brand-text hover:text-brand-secondary transition border border-brand-text/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary">
                         {{ $brand->name }}
                     </a>
                 @endforeach

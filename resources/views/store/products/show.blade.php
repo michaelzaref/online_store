@@ -5,17 +5,17 @@
 
 @section('content')
 <div class="max-w-7xl mx-auto">
-    {{-- Mobile-style product hero --}}
+    {{-- Product hero --}}
     <div class="relative bg-gradient-to-b from-brand-bg to-brand-tan px-5 pt-4 pb-8 md:rounded-b-5xl">
         <div class="flex items-center justify-between mb-4">
-            <a href="{{ route('products.index') }}" class="btn-icon-circle">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <a href="{{ route('products.index') }}" class="btn-icon-circle" aria-label="Back to shop">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
             </a>
             @auth
                 <form action="{{ route('wishlist.toggle', $product) }}" method="POST">
                     @csrf
-                    <button type="submit" class="btn-icon-circle">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    <button type="submit" class="btn-icon-circle" aria-label="Add to wishlist">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
                     </button>
                 </form>
             @endauth
@@ -23,17 +23,17 @@
 
         <div class="aspect-square max-w-md mx-auto flex items-center justify-center">
             @if($product->images->first())
-                <img src="{{ asset('storage/'.$product->images->first()->path) }}" alt="{{ $product->name }}" class="max-h-full max-w-full object-contain drop-shadow-2xl" id="zoom-img">
+                <img src="{{ asset('storage/'.$product->images->first()->path) }}" alt="{{ $product->name }}" loading="eager" class="max-h-full max-w-full object-contain drop-shadow-2xl" id="zoom-img">
             @else
-                <svg class="w-32 h-32 text-brand-text/20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <svg class="w-32 h-32 text-brand-text/20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             @endif
         </div>
 
         @if($product->images->count() > 1)
-            <div class="flex justify-center gap-2 mt-4 overflow-x-auto">
-                @foreach($product->images as $image)
-                    <button type="button" onclick="document.getElementById('zoom-img').src='{{ asset('storage/'.$image->path) }}'" class="w-14 h-14 rounded-2xl border-2 border-white overflow-hidden flex-shrink-0 shadow-luxury">
-                        <img src="{{ asset('storage/'.$image->path) }}" class="w-full h-full object-cover">
+            <div class="flex justify-center gap-2 mt-4 overflow-x-auto" role="tablist" aria-label="Product images">
+                @foreach($product->images as $index => $image)
+                    <button type="button" onclick="document.getElementById('zoom-img').src='{{ asset('storage/'.$image->path) }}'" class="w-14 h-14 rounded-2xl border-2 border-white overflow-hidden flex-shrink-0 shadow-luxury focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary" aria-label="View image {{ $index + 1 }}">
+                        <img src="{{ asset('storage/'.$image->path) }}" alt="" class="w-full h-full object-cover">
                     </button>
                 @endforeach
             </div>
@@ -51,23 +51,19 @@
                 <p class="text-brand-text/60 mt-2 text-sm">{{ $product->short_description }}</p>
             @endif
 
-            <div class="mt-5">
+            <div class="mt-5 flex items-center gap-2 flex-wrap">
                 <span class="price-badge text-base">{{ number_format($product->effective_price) }} {{ config('store.currency_symbol') }}</span>
                 @if($product->sale_price)
-                    <span class="ml-2 text-brand-text/40 line-through text-sm">{{ number_format($product->price) }}</span>
+                    <span class="text-brand-text/40 line-through text-sm">{{ number_format($product->price) }}</span>
                 @endif
             </div>
 
             @if($product->case_diameter)
                 <div class="mt-8">
                     <p class="section-label mb-3">Case Size</p>
-                    <div class="flex gap-2 overflow-x-auto pb-2">
-                        @foreach([38, 40, 41, 42] as $size)
-                            <button type="button" class="flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium border transition {{ abs($product->case_diameter - $size) < 1 ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white border-brand-text/15 text-brand-text/60' }}">
-                                {{ $size }}MM
-                            </button>
-                        @endforeach
-                    </div>
+                    <span class="inline-flex items-center px-4 py-2 rounded-full bg-brand-primary text-white text-sm font-medium">
+                        {{ (int) $product->case_diameter }} MM
+                    </span>
                 </div>
             @endif
 
@@ -118,32 +114,33 @@
                     @csrf
                     <input type="hidden" name="quantity" value="1">
                     <span class="text-white/60 text-sm hidden lg:block">SKU: {{ $product->sku }}</span>
-                    <button type="submit" class="btn-pill-white flex-1 text-center">Buy Now</button>
-                    <a href="{{ route('cart.index') }}" class="btn-icon-circle bg-white/10 text-white border-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <button type="submit" class="btn-pill-white flex-1 text-center">Add to Bag</button>
+                    <a href="{{ route('cart.index') }}" class="btn-icon-circle bg-white/10 text-white border-0" aria-label="View shopping bag">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                     </a>
                 </form>
             @endif
         </div>
     </div>
 
-    {{-- Mobile fixed buy bar --}}
+    {{-- Mobile fixed buy bar — sits above bottom nav --}}
     @if($product->isInStock())
-        <form action="{{ route('cart.add', $product) }}" method="POST" class="buy-bar md:hidden">
+        <form action="{{ route('cart.add', $product) }}" method="POST" class="buy-bar-mobile md:hidden">
             @csrf
             <input type="hidden" name="quantity" value="1">
-            <span class="text-white/50">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </span>
-            <button type="submit" class="btn-pill-white flex-1 text-center py-3">Buy Now</button>
-            <a href="{{ route('cart.index') }}" class="text-white">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <div class="text-white">
+                <p class="text-[10px] uppercase tracking-widest text-white/50">Price</p>
+                <p class="font-semibold tabular-nums">{{ number_format($product->effective_price) }} {{ config('store.currency_symbol') }}</p>
+            </div>
+            <button type="submit" class="btn-pill-white flex-1 text-center py-3">Add to Bag</button>
+            <a href="{{ route('cart.index') }}" class="btn-icon-circle bg-white/10 text-white border-0" aria-label="View shopping bag">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
             </a>
         </form>
     @endif
 
     @if($related->isNotEmpty())
-        <section class="max-w-7xl mx-auto px-5 py-12 pb-28 md:pb-12">
+        <section class="max-w-7xl mx-auto px-5 py-12 pb-36 md:pb-12">
             <h2 class="section-title mb-6">You May Also Like</h2>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 @foreach($related as $item)
