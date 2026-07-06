@@ -34,7 +34,7 @@
                 </a>
                 @if($heroProduct && $heroProduct->images->first())
                     <a href="{{ route('products.show', $heroProduct->slug) }}" class="featured-chip">
-                        <x-optimized-image :path="$heroProduct->images->first()->path" alt="" sizes="40px" class="w-10 h-10 rounded-full" fit="cover" loading="lazy" />
+                        <x-optimized-image :path="$heroProduct->images->first()->path" alt="" thumb class="w-10 h-10 rounded-full" fit="cover" loading="lazy" />
                         <span class="text-left">
                             <span class="block text-[10px] uppercase tracking-widest text-brand-text/50">Featured</span>
                             <span class="block text-xs font-medium text-brand-text truncate max-w-[140px]">{{ $heroProduct->name }}</span>

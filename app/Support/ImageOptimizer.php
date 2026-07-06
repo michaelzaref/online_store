@@ -35,14 +35,18 @@ class ImageOptimizer
         self::saveWebp($image, $disk->path(($dir !== '.' ? $dir.'/' : '').$base.'.webp'), 82);
 
         foreach (ImageUrl::WIDTHS as $targetWidth) {
-            if ($width <= $targetWidth) {
+            if ($width <= $targetWidth && $targetWidth !== 96) {
                 continue;
             }
 
-            $resized = self::resize($image, $width, $height, $targetWidth);
+            $resized = $width <= $targetWidth
+                ? $image
+                : self::resize($image, $width, $height, $targetWidth);
             $variant = ($dir !== '.' ? $dir.'/' : '').$base.'-'.$targetWidth.'w.webp';
-            self::saveWebp($resized, $disk->path($variant), 80);
-            imagedestroy($resized);
+            self::saveWebp($resized, $disk->path($variant), $targetWidth === 96 ? 75 : 80);
+            if ($resized !== $image) {
+                imagedestroy($resized);
+            }
         }
 
         imagedestroy($image);

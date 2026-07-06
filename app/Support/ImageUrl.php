@@ -7,17 +7,27 @@ use Illuminate\Support\Facades\Storage;
 class ImageUrl
 {
     /** @var list<int> */
-    public const WIDTHS = [480, 800, 1200];
+    public const WIDTHS = [96, 480, 800, 1200];
 
     public static function asset(string $path): string
     {
         return asset('storage/'.$path);
     }
 
+    public static function thumbUrl(string $path): ?string
+    {
+        $disk = Storage::disk('public');
+        $dir = pathinfo($path, PATHINFO_DIRNAME);
+        $base = pathinfo($path, PATHINFO_FILENAME);
+        $variant = ($dir !== '.' ? $dir.'/' : '').$base.'-96w.webp';
+
+        return $disk->exists($variant) ? asset('storage/'.$variant) : null;
+    }
+
     /**
      * @return array{srcset: string, fallback: string, width: ?int, height: ?int, webp: ?string}
      */
-    public static function variants(string $path): array
+    public static function variants(string $path, ?int $maxWidth = null): array
     {
         $disk = Storage::disk('public');
         $dir = pathinfo($path, PATHINFO_DIRNAME);
@@ -27,6 +37,10 @@ class ImageUrl
         $height = null;
 
         foreach (self::WIDTHS as $w) {
+            if ($maxWidth !== null && $w > $maxWidth) {
+                continue;
+            }
+
             $variant = ($dir !== '.' ? $dir.'/' : '').$base.'-'.$w.'w.webp';
             if ($disk->exists($variant)) {
                 $srcset[] = asset('storage/'.$variant).' '.$w.'w';

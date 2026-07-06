@@ -172,7 +172,7 @@
     }
 
     .section-label {
-        @apply text-xs font-semibold tracking-[0.2em] uppercase text-brand-text/65;
+        @apply text-xs font-semibold tracking-[0.2em] uppercase text-brand-text/75;
     }
 
     .section-title {
@@ -201,6 +201,10 @@
 
     .bottom-nav-item.active {
         @apply bg-brand-primary text-white ring-1 ring-brand-secondary/50;
+    }
+
+    .bottom-nav-item.active .bottom-nav-label {
+        @apply text-white;
     }
 
     .bottom-nav-label {

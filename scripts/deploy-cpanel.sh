@@ -74,11 +74,12 @@ $app = require_once __DIR__.'/../online_store/bootstrap/app.php';
 
 $app->handleRequest(Request::capture());
 PHP
-for item in build css js storage favicon.ico robots.txt; do
+for item in build css js storage favicon.ico; do
   if [ -e "$APP_DIR/public/$item" ]; then
     ln -sfn "$APP_DIR/public/$item" "$WEB_DIR/$item"
   fi
 done
+rm -f "$WEB_DIR/robots.txt"
 chmod 755 "$WEB_DIR"
 chmod 644 "$WEB_DIR/index.php" "$WEB_DIR/.htaccess"
 
