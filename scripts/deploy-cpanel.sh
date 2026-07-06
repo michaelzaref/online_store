@@ -80,6 +80,11 @@ for item in build css js storage favicon.ico robots.txt; do
   fi
 done
 ln -sfn "$APP_DIR/public/robots.txt" "$WEB_DIR/robots.txt"
+for f in "$APP_DIR/public"/google*.html; do
+  if [ -f "$f" ]; then
+    ln -sfn "$f" "$WEB_DIR/$(basename "$f")"
+  fi
+done
 chmod 755 "$WEB_DIR"
 chmod 644 "$WEB_DIR/index.php" "$WEB_DIR/.htaccess"
 
