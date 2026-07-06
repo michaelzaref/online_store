@@ -25,6 +25,8 @@ class ImageOptimizer
             return false;
         }
 
+        $image = self::toTrueColor($image);
+
         $width = imagesx($image);
         $height = imagesy($image);
         $dir = pathinfo($relativePath, PATHINFO_DIRNAME);
@@ -97,6 +99,29 @@ class ImageOptimizer
         imagecopyresampled($resized, $image, 0, 0, 0, 0, $targetWidth, $targetHeight, $width, $height);
 
         return $resized;
+    }
+
+    /**
+     * @param \GdImage $image
+     */
+    private static function toTrueColor($image): \GdImage
+    {
+        if (imageistruecolor($image)) {
+            imagealphablending($image, false);
+            imagesavealpha($image, true);
+
+            return $image;
+        }
+
+        $width = imagesx($image);
+        $height = imagesy($image);
+        $converted = imagecreatetruecolor($width, $height);
+        imagealphablending($converted, false);
+        imagesavealpha($converted, true);
+        imagecopy($converted, $image, 0, 0, 0, 0, $width, $height);
+        imagedestroy($image);
+
+        return $converted;
     }
 
     /**
