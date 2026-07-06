@@ -79,6 +79,7 @@ for item in build css js storage favicon.ico robots.txt; do
     ln -sfn "$APP_DIR/public/$item" "$WEB_DIR/$item"
   fi
 done
+ln -sfn "$APP_DIR/public/robots.txt" "$WEB_DIR/robots.txt"
 chmod 755 "$WEB_DIR"
 chmod 644 "$WEB_DIR/index.php" "$WEB_DIR/.htaccess"
 
