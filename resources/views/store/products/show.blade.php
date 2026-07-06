@@ -140,7 +140,9 @@
                 @if($product->description)
                     <div class="pt-6 border-t border-brand-text/10">
                         <h3 class="section-label mb-3">About This Watch</h3>
-                        <p class="text-sm text-brand-text/70 leading-relaxed">{{ $product->description }}</p>
+                        <div class="product-description text-sm text-brand-text/70 leading-relaxed">
+                            {!! $product->description !!}
+                        </div>
                     </div>
                 @endif
             </div>
