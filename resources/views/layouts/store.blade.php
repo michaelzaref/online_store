@@ -7,16 +7,16 @@
     <title>@yield('title', config('store.name')) — Luxury Watches</title>
     <meta name="description" content="@yield('meta_description', 'Precision meets elegance. Premium luxury watches.')">
     @stack('meta')
-    <style>
-        @media (max-width: 767px) { body { padding-bottom: 6rem; } }
-        @media (min-width: 768px) { body { padding-bottom: 0; } }
-    </style>
+    <x-critical-css />
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
     <link rel="preload" href="https://fonts.bunny.net/inter/files/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="https://fonts.bunny.net/playfair-display/files/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    @php $viteCss = Vite::asset('resources/css/app.css'); @endphp
+    <link rel="preload" href="{{ $viteCss }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ $viteCss }}"></noscript>
     <link href="https://fonts.bunny.net/css?family=inter:400,500|playfair-display:400,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.bunny.net/css?family=inter:400,500|playfair-display:400,600&display=swap" rel="stylesheet"></noscript>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/js/app.js'])
     @stack('styles')
 </head>
 <body @class([
