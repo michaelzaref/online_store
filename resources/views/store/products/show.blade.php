@@ -36,7 +36,15 @@
 
                 <div class="relative bg-gradient-to-b from-brand-bg to-brand-tan rounded-4xl aspect-square flex items-center justify-center p-8 md:flex-1 order-1">
                     @if($product->images->first())
-                        <img src="{{ asset('storage/'.$product->images->first()->path) }}" alt="{{ $product->name }}" loading="eager" class="max-h-full max-w-full object-contain drop-shadow-2xl" id="zoom-img">
+                        <x-optimized-image
+                            :path="$product->images->first()->path"
+                            :alt="$product->name"
+                            loading="eager"
+                            fetchpriority="high"
+                            sizes="(min-width: 768px) 45vw, 100vw"
+                            class="max-h-full max-w-full drop-shadow-2xl"
+                            id="zoom-img"
+                        />
                     @else
                         <svg class="w-32 h-32 text-brand-text/20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     @endif

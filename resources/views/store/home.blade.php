@@ -9,7 +9,14 @@
         $heroProduct = $heroPool->first(fn ($p) => $p->images->first()) ?? $heroPool->first();
         $heroCollage = $heroPool->filter(fn ($p) => $p->images->first())->take(4);
         $useCollage = $heroCollage->count() >= 2;
+        $lcpPath = ! $useCollage ? $heroProduct?->images->first()?->path : null;
     @endphp
+
+    @if($lcpPath && ($lcpPreload = \App\Support\ImageUrl::preloadUrl($lcpPath)))
+        @push('meta')
+            <link rel="preload" as="image" href="{{ $lcpPreload }}" type="image/webp" fetchpriority="high">
+        @endpush
+    @endif
 
     {{-- Hero --}}
     <section class="hero-full">
@@ -27,7 +34,7 @@
                 </a>
                 @if($heroProduct && $heroProduct->images->first())
                     <a href="{{ route('products.show', $heroProduct->slug) }}" class="featured-chip">
-                        <img src="{{ asset('storage/'.$heroProduct->images->first()->path) }}" alt="" class="w-10 h-10 rounded-full object-cover">
+                        <x-optimized-image :path="$heroProduct->images->first()->path" alt="" sizes="40px" class="w-10 h-10 rounded-full" fit="cover" loading="lazy" />
                         <span class="text-left">
                             <span class="block text-[10px] uppercase tracking-widest text-brand-text/50">Featured</span>
                             <span class="block text-xs font-medium text-brand-text truncate max-w-[140px]">{{ $heroProduct->name }}</span>
@@ -48,12 +55,27 @@
                 <div class="hero-collage">
                     @foreach($heroCollage as $collageProduct)
                         <a href="{{ route('products.show', $collageProduct->slug) }}" class="overflow-hidden rounded-2xl">
-                            <img src="{{ asset('storage/'.$collageProduct->images->first()->path) }}" alt="{{ $collageProduct->name }}" loading="eager">
+                            <x-optimized-image
+                                :path="$collageProduct->images->first()->path"
+                                :alt="$collageProduct->name"
+                                loading="eager"
+                                sizes="50vw"
+                                fit="cover"
+                                class="relative w-full h-full"
+                            />
                         </a>
                     @endforeach
                 </div>
             @elseif($heroProduct?->images->first())
-                <img src="{{ asset('storage/'.$heroProduct->images->first()->path) }}" alt="{{ $heroProduct->name }}" loading="eager">
+                <x-optimized-image
+                    :path="$heroProduct->images->first()->path"
+                    :alt="$heroProduct->name"
+                    loading="eager"
+                    fetchpriority="high"
+                    sizes="(min-width: 768px) 65vw, 100vw"
+                    fit="cover"
+                    class="absolute inset-0 w-full h-full"
+                />
             @else
                 <div class="hero-brand-fallback">
                     <svg class="w-48 h-48 md:w-72 text-brand-primary/10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5.8 6.3.5-4.8 4.1 1.5 6.2L12 15.9 6.6 18.6l1.5-6.2L3.3 8.3l6.3-.5L12 2z"/></svg>
@@ -100,7 +122,12 @@
             <a href="{{ route('products.show', $collectionProduct->slug) }}" class="grid md:grid-cols-2 group">
                 <div class="relative min-h-[320px] md:min-h-[520px] bg-brand-primary flex items-center justify-center p-10 md:p-16">
                     @if($collectionProduct->images->first())
-                        <img src="{{ asset('storage/'.$collectionProduct->images->first()->path) }}" alt="{{ $collectionProduct->name }}" class="max-h-72 md:max-h-96 object-contain drop-shadow-2xl group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-700 ease-luxe">
+                        <x-optimized-image
+                            :path="$collectionProduct->images->first()->path"
+                            :alt="$collectionProduct->name"
+                            sizes="(min-width: 768px) 50vw, 100vw"
+                            class="max-h-72 md:max-h-96 drop-shadow-2xl group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-700 ease-luxe"
+                        />
                     @endif
                     <div class="absolute inset-0 bg-gradient-to-t from-brand-primary/40 to-transparent md:hidden"></div>
                 </div>
@@ -160,7 +187,7 @@
             <div class="max-w-4xl mx-auto text-center">
                 <div class="flex justify-center text-brand-secondary text-sm mb-6">@for($i = 0; $i < $lead->rating; $i++)★@endfor</div>
                 <blockquote class="pull-quote text-white/90">"{{ $lead->content }}"</blockquote>
-                <p class="mt-6 text-sm text-white/50 uppercase tracking-widest">{{ $lead->customer_name }}</p>
+                <p class="mt-6 text-sm text-white/70 uppercase tracking-widest">{{ $lead->customer_name }}</p>
             </div>
             @if($rest->isNotEmpty())
                 <div class="max-w-5xl mx-auto mt-12 grid md:grid-cols-2 gap-5">
@@ -168,7 +195,7 @@
                         <div class="border border-white/10 rounded-3xl p-6 bg-white/5">
                             <div class="flex text-brand-secondary text-xs mb-3">@for($i = 0; $i < $testimonial->rating; $i++)★@endfor</div>
                             <p class="text-sm text-white/70 leading-relaxed">"{{ $testimonial->content }}"</p>
-                            <p class="mt-4 text-xs text-white/40 uppercase tracking-widest">{{ $testimonial->customer_name }}</p>
+                            <p class="mt-4 text-xs text-white/65 uppercase tracking-widest">{{ $testimonial->customer_name }}</p>
                         </div>
                     @endforeach
                 </div>

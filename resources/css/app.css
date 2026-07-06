@@ -172,7 +172,7 @@
     }
 
     .section-label {
-        @apply text-xs font-semibold tracking-[0.2em] uppercase text-brand-text/50;
+        @apply text-xs font-semibold tracking-[0.2em] uppercase text-brand-text/65;
     }
 
     .section-title {
@@ -196,7 +196,7 @@
     }
 
     .bottom-nav-item {
-        @apply relative flex flex-col items-center justify-center w-14 h-12 rounded-full text-brand-text/50 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2;
+        @apply relative flex flex-col items-center justify-center w-14 h-12 rounded-full text-brand-text/65 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2;
     }
 
     .bottom-nav-item.active {
@@ -204,7 +204,7 @@
     }
 
     .bottom-nav-label {
-        @apply text-[9px] tracking-wide mt-0.5 leading-none;
+        @apply text-[9px] tracking-wide mt-0.5 leading-none text-brand-text/75;
     }
 
     .buy-bar {

@@ -14,8 +14,13 @@
 ])>
     <div class="relative aspect-[3/4] bg-gradient-to-b from-brand-bg to-brand-tan overflow-hidden">
         <a href="{{ route('products.show', $product->slug) }}" class="absolute inset-0 p-6 flex items-center justify-center">
-            @if($image)
-                <img src="{{ asset('storage/'.$image->path) }}" alt="{{ $product->name }}" loading="lazy" class="max-h-full max-w-full object-contain group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500 ease-luxe drop-shadow-lg">
+        @if($image)
+            <x-optimized-image
+                :path="$image->path"
+                :alt="$product->name"
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                class="max-h-full max-w-full group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500 ease-luxe drop-shadow-lg"
+            />
             @else
                 <svg class="w-20 h-20 text-brand-text/20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             @endif

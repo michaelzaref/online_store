@@ -47,6 +47,8 @@ $PHP_BIN artisan route:cache
 $PHP_BIN artisan view:cache
 $PHP_BIN artisan filament:optimize 2>/dev/null || true
 
+$PHP_BIN artisan images:optimize 2>/dev/null || true
+
 chmod -R 775 storage bootstrap/cache
 
 # Sync cPanel public_html (document root) with Laravel app

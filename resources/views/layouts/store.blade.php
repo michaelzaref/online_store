@@ -7,8 +7,12 @@
     <title>@yield('title', config('store.name')) — Luxury Watches</title>
     <meta name="description" content="@yield('meta_description', 'Precision meets elegance. Premium luxury watches.')">
     @stack('meta')
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=playfair-display:400,500,600,700|inter:300,400,500,600" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+    <link rel="preload" href="https://fonts.bunny.net/inter/files/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://fonts.bunny.net/playfair-display/files/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ Vite::asset('resources/css/app.css') }}" as="style">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500|playfair-display:400,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.bunny.net/css?family=inter:400,500|playfair-display:400,600&display=swap" rel="stylesheet"></noscript>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
