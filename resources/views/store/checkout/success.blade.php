@@ -28,3 +28,26 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+@if(config('analytics.measurement_id'))
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof gaEvent !== 'function') return;
+    gaEvent('purchase', {
+        transaction_id: @json($order->order_number),
+        currency: @json(config('store.currency')),
+        value: {{ (float) $order->total }},
+        shipping: {{ (float) $order->shipping_amount }},
+        tax: {{ (float) $order->tax_amount }},
+        items: @json($order->items->map(fn ($item) => [
+            'item_id' => (string) $item->product_id,
+            'item_name' => $item->product_name,
+            'price' => (float) $item->unit_price,
+            'quantity' => (int) $item->quantity,
+        ])->values()),
+    });
+});
+</script>
+@endif
+@endpush

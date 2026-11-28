@@ -73,6 +73,8 @@ class CheckoutController extends Controller
 
     public function success(Order $order)
     {
+        $order->load('items');
+
         return view('store.checkout.success', compact('order'));
     }
 }

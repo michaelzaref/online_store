@@ -90,7 +90,22 @@ class DatabaseSeeder extends Seeder
 
             ProductImage::create([
                 'product_id' => $product->id,
-                'path' => 'products/placeholder.jpg',
+                'path' => match ($data['name']) {
+                    'Submariner Date' => 'products/submariner.jpg',
+                    'Speedmaster Moonwatch' => 'products/speedmaster.jpg',
+                    'Carrera Chronograph' => 'products/carrera.jpg',
+                    'Prospex Diver' => 'products/prospex.jpg',
+                    'G-Shock GA-2100' => 'products/gshock.jpg',
+                    'PRX Powermatic 80' => 'products/prx.jpg',
+                    'Datejust 36' => 'products/datejust.jpg',
+                    'Seamaster Aqua Terra' => 'products/seamaster.jpg',
+                    'Formula 1' => 'products/formula1.jpg',
+                    'Presage Cocktail Time' => 'products/presage.jpg',
+                    'Edifice Smart' => 'products/edifice.jpg',
+                    'Gentleman Powermatic 80' => 'products/gentleman.jpg',
+                    default => 'products/submariner.jpg',
+                },
+                'alt' => $data['name'],
                 'is_primary' => true,
                 'sort_order' => 0,
             ]);

@@ -12,10 +12,10 @@ return [
     'recently_viewed_limit' => 10,
     'compare_limit' => 4,
     'colors' => [
-        'primary' => '#0F0F0F',
-        'secondary' => '#D4AF37',
-        'background' => '#F8F6F2',
-        'text' => '#2B2B2B',
-        'accent' => '#0F5132',
+        'primary' => '#1c1c1c',
+        'secondary' => '#7b7b7b',
+        'background' => '#FFFFFF',
+        'text' => '#1c1c1c',
+        'accent' => '#1c1c1c',
     ],
 ];

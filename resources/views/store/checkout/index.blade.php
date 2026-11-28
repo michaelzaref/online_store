@@ -89,3 +89,23 @@
     </form>
 </div>
 @endsection
+
+@push('scripts')
+@if(config('analytics.measurement_id'))
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof gaEvent !== 'function') return;
+    gaEvent('begin_checkout', {
+        currency: @json(config('store.currency')),
+        value: {{ (float) $totals['total'] }},
+        items: @json($cart->items->map(fn ($item) => [
+            'item_id' => (string) $item->product_id,
+            'item_name' => $item->product->name,
+            'price' => (float) $item->price,
+            'quantity' => (int) $item->quantity,
+        ])->values()),
+    });
+});
+</script>
+@endif
+@endpush

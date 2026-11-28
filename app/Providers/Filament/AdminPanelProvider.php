@@ -28,6 +28,9 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName(config('store.name'))
+            ->brandLogo(fn () => asset('images/elite-store-logo.svg'))
+            ->brandLogoHeight('2rem')
+            ->favicon(fn () => asset('favicon.svg'))
             ->colors([
                 'primary' => '#0F5132',
                 'gray' => '#0F0F0F',

@@ -20,6 +20,11 @@ class NewsletterController extends Controller
             return response()->json(['message' => 'Subscribed successfully!']);
         }
 
-        return back()->with('success', 'Thank you for subscribing!');
+        return back()
+            ->with('success', 'Thank you for subscribing!')
+            ->with('ga_events', [[
+                'name' => 'generate_lead',
+                'params' => ['method' => 'newsletter'],
+            ]]);
     }
 }

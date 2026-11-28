@@ -8,13 +8,13 @@
     $hasFilters = collect($filters)->filter()->isNotEmpty();
 @endphp
 
-{{-- Editorial catalog header --}}
+{{-- Catalog header — Azzam-style --}}
 <div class="catalog-hero">
     <div class="max-w-7xl mx-auto">
-        <p class="text-xs uppercase tracking-[0.25em] text-white/50 mb-3">Catalog</p>
+        <p class="font-display text-xs uppercase tracking-heading text-white/50 mb-3">Timepieces</p>
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight">All Watches</h1>
-            <p class="text-white/60 text-sm md:text-base">{{ $products->total() }} {{ Str::plural('timepiece', $products->total()) }}</p>
+            <h1 class="font-display text-3xl md:text-4xl lg:text-5xl font-normal uppercase tracking-heading">All Watches</h1>
+            <p class="text-white/60 text-sm tracking-body">{{ $products->total() }} {{ Str::plural('timepiece', $products->total()) }}</p>
         </div>
     </div>
 </div>
@@ -88,3 +88,14 @@
     @endif
 </div>
 @endsection
+
+@push('scripts')
+@if(config('analytics.measurement_id') && !empty($filters['search']))
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof gaEvent !== 'function') return;
+    gaEvent('search', { search_term: @json($filters['search']) });
+});
+</script>
+@endif
+@endpush

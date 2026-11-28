@@ -4,7 +4,17 @@
 
 @layer base {
     body {
-        @apply bg-brand-bg text-brand-text antialiased;
+        @apply bg-brand-bg text-brand-text antialiased tracking-body;
+        font-family: Nunito, system-ui, sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-display {
+        font-family: "Instrument Sans", system-ui, sans-serif;
+        letter-spacing: 0.06em;
+    }
+
+    [x-cloak] {
+        display: none !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -23,184 +33,230 @@
     }
 
     .hero-gradient {
-        background: linear-gradient(135deg, #F8F6F2 0%, #E5DDD0 50%, #C9B99A 100%);
+        background: linear-gradient(145deg, #ffffff 0%, #efefef 55%, #e5e5e5 100%);
     }
 
     .hero-full {
-        @apply relative w-full min-h-[calc(100svh-4rem)] grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] overflow-hidden;
-    }
-
-    .hero-full-copy {
-        @apply relative z-10 flex flex-col justify-center px-6 sm:px-10 lg:px-20 xl:px-24 py-12 md:py-16;
-        background: linear-gradient(180deg, #F8F6F2 0%, #EDE6DA 100%);
-    }
-
-    @media (min-width: 768px) {
-        .hero-full-copy {
-            background: radial-gradient(ellipse 120% 100% at 0% 50%, #F8F6F2 0%, #EDE6DA 55%, #E5DDD0 100%);
-        }
+        @apply relative w-full min-h-[min(78svh,720px)] flex flex-col justify-end overflow-hidden bg-brand-tan;
     }
 
     .hero-full-media {
-        @apply relative min-h-[45svh] sm:min-h-[50svh] md:min-h-0 md:h-full;
+        @apply absolute inset-0;
     }
 
-    .hero-full-media img {
+    .hero-full-media img,
+    .hero-full-media picture img {
         @apply absolute inset-0 w-full h-full object-cover object-center;
     }
 
     .hero-full-media::after {
         content: '';
         @apply absolute inset-0 pointer-events-none;
-        background: linear-gradient(to bottom, transparent 70%, rgba(248, 246, 242, 0.9) 100%);
+        background: linear-gradient(to top, rgba(28, 28, 28, 0.72) 0%, rgba(28, 28, 28, 0.2) 45%, transparent 70%);
     }
 
-    @media (min-width: 768px) {
-        .hero-full-media::after {
-            background: linear-gradient(to right, #EDE6DA 0%, rgba(237, 230, 218, 0.85) 8%, transparent 28%);
-        }
-    }
-
-    .hero-collage {
-        @apply absolute inset-0 grid grid-cols-2 gap-1 p-2 md:p-3;
-    }
-
-    .hero-collage img {
-        @apply relative w-full h-full object-cover rounded-2xl;
+    .hero-full-copy {
+        @apply relative z-10 px-6 sm:px-10 lg:px-16 pb-12 md:pb-16 pt-24 text-white max-w-3xl;
     }
 
     .hero-brand-fallback {
         @apply absolute inset-0 hero-gradient flex items-center justify-center;
     }
 
-    .hero-brand-fallback::before {
-        content: '';
-        @apply absolute inset-6 md:inset-10 border border-brand-secondary/30 rounded-3xl pointer-events-none;
+    .hero-search {
+        @apply flex w-full max-w-xl overflow-hidden rounded-lg border border-brand-border bg-white shadow-luxury;
+    }
+
+    .hero-search input {
+        @apply flex-1 min-w-0 border-0 bg-transparent px-4 py-3.5 text-sm text-brand-text placeholder:text-brand-secondary focus:ring-0 focus:outline-none tracking-body;
+    }
+
+    .hero-search button {
+        @apply shrink-0 bg-brand-primary text-white font-display text-xs uppercase tracking-heading px-5 sm:px-6 hover:bg-black transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2;
+    }
+
+    .header-search {
+        @apply hidden md:flex flex-1 max-w-md mx-4 lg:mx-8 overflow-hidden rounded-lg border border-brand-border bg-white;
+    }
+
+    .header-search:focus-within {
+        @apply border-brand-primary ring-1 ring-brand-primary;
+    }
+
+    .header-search input {
+        @apply flex-1 min-w-0 border-0 bg-transparent px-3 py-2 text-sm text-brand-text placeholder:text-brand-secondary focus:ring-0 focus:outline-none tracking-body;
+    }
+
+    .header-search button {
+        @apply shrink-0 px-3 text-brand-secondary hover:text-brand-primary transition;
     }
 
     .eyebrow-rule {
-        @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase text-brand-text/50;
+        @apply inline-flex items-center gap-2 font-display text-xs font-normal tracking-heading uppercase text-brand-secondary;
     }
 
     .eyebrow-rule::before {
         content: '';
-        @apply w-6 h-px bg-brand-secondary;
-    }
-
-    .featured-chip {
-        @apply inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full pl-1 pr-4 py-1 shadow-luxury border border-white/60 hover:border-brand-text/10 transition;
+        @apply w-5 h-px bg-brand-primary;
     }
 
     .trust-marquee {
-        @apply bg-brand-primary text-white/80 py-3 overflow-hidden;
+        @apply bg-brand-tan border-y border-brand-border text-brand-text py-3.5 overflow-hidden;
     }
 
     .trust-marquee-inner {
-        @apply flex flex-wrap justify-center gap-x-8 gap-y-2 px-6 text-[10px] md:text-xs uppercase tracking-[0.25em];
+        @apply flex flex-wrap justify-center gap-x-8 gap-y-2 px-6 text-[11px] md:text-xs font-display font-normal uppercase tracking-heading text-brand-secondary;
+    }
+
+    .trust-features {
+        @apply grid grid-cols-2 md:grid-cols-5 gap-6 md:gap-4 max-w-7xl mx-auto px-5 py-12 md:py-16;
+    }
+
+    .trust-feature {
+        @apply flex flex-col items-center text-center gap-3;
+    }
+
+    .trust-feature-icon {
+        @apply w-12 h-12 rounded-full border border-brand-border bg-white flex items-center justify-center text-brand-text;
+    }
+
+    .trust-feature-title {
+        @apply font-display text-xs uppercase tracking-heading text-brand-text;
+    }
+
+    .trust-feature-text {
+        @apply text-xs text-brand-secondary tracking-body leading-relaxed max-w-[12rem];
     }
 
     .catalog-hero {
-        @apply bg-brand-primary text-white py-10 md:py-16 px-5;
+        @apply bg-brand-text text-white py-10 md:py-14 px-5;
     }
 
     .catalog-filter-bar {
-        @apply sticky top-16 z-30 bg-brand-bg/95 backdrop-blur-md border-b border-brand-text/5;
+        @apply sticky top-[4.5rem] z-30 bg-brand-bg/95 backdrop-blur-md border-b border-brand-border;
     }
 
     .filter-pill {
-        @apply inline-flex items-center gap-1.5 rounded-full border border-brand-text/15 bg-white px-4 py-2.5 text-sm text-brand-text hover:border-brand-text/30 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary min-h-[44px];
+        @apply inline-flex items-center gap-1.5 rounded-lg border border-brand-border bg-white px-4 py-2.5 text-sm text-brand-text hover:border-brand-primary/40 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary min-h-[44px];
     }
 
     .filter-chip {
-        @apply inline-flex items-center gap-1.5 rounded-full bg-brand-primary/5 text-brand-text text-xs px-3 py-1.5 hover:bg-brand-primary/10 transition;
+        @apply inline-flex items-center gap-1.5 rounded-lg bg-brand-tan text-brand-text text-xs px-3 py-1.5 hover:bg-brand-sand transition;
     }
 
     .section-band {
-        @apply bg-brand-card py-14 md:py-16;
+        @apply bg-brand-tan py-12 md:py-16;
     }
 
     .brand-strip {
-        @apply flex flex-wrap justify-center divide-x divide-brand-text/10;
+        @apply flex flex-wrap justify-center divide-x divide-brand-border border border-brand-border rounded-lg bg-white;
     }
 
     .brand-strip-item {
-        @apply px-6 md:px-10 py-3 text-sm md:text-base font-display tracking-wide text-brand-text/70 hover:text-brand-text transition;
+        @apply px-6 md:px-10 py-3.5 font-display text-xs md:text-sm uppercase tracking-heading text-brand-secondary hover:text-brand-primary transition;
     }
 
     .card-luxury {
-        @apply bg-brand-card rounded-4xl shadow-luxury overflow-hidden border border-white/60 transition-all duration-300 ease-luxe;
+        @apply bg-white overflow-hidden border border-transparent transition-all duration-200 ease-luxe;
     }
 
     .card-luxury-interactive {
-        @apply card-luxury focus-within:ring-2 focus-within:ring-brand-secondary/40 focus-within:ring-offset-2 focus-within:ring-offset-brand-bg hover:border-brand-text/10 hover:-translate-y-1 hover:shadow-luxury-lg;
+        @apply card-luxury focus-within:ring-2 focus-within:ring-brand-primary/30 focus-within:ring-offset-2 focus-within:ring-offset-brand-bg hover:border-brand-border;
+    }
+
+    .product-card-meta {
+        @apply px-2 pt-4 pb-5 text-left;
     }
 
     .quick-add-btn {
-        @apply w-full bg-brand-primary text-white text-[11px] font-semibold uppercase tracking-widest rounded-full py-3 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary transition-all duration-300 ease-luxe;
+        @apply w-full bg-brand-primary text-white font-display text-[11px] font-normal uppercase tracking-heading rounded-lg py-3 text-center hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary transition-all duration-200 ease-luxe;
     }
 
     .badge-new {
-        @apply absolute top-3 left-3 text-[10px] tracking-widest uppercase bg-brand-accent text-white px-2 py-0.5 rounded-full;
+        @apply absolute top-3 left-3 font-display text-[10px] tracking-heading uppercase bg-brand-primary text-white px-2.5 py-1 rounded-sm;
     }
 
     .badge-sale {
-        @apply absolute top-3 left-3 text-[10px] tracking-widest uppercase bg-brand-primary text-white px-2 py-0.5 rounded-full;
+        @apply absolute top-3 left-3 font-display text-[10px] tracking-heading uppercase bg-brand-sale text-white px-2.5 py-1 rounded-sm;
     }
 
     .badge-limited {
-        @apply absolute top-3 right-3 text-[10px] tracking-widest uppercase bg-brand-secondary text-brand-primary px-2 py-0.5 rounded-full;
+        @apply absolute top-3 right-3 font-display text-[10px] tracking-heading uppercase bg-brand-text text-white px-2.5 py-1 rounded-sm;
     }
 
     .badge-sold-out {
-        @apply absolute bottom-3 left-3 text-[10px] tracking-widest uppercase bg-brand-text/90 text-white px-2 py-0.5 rounded-full;
+        @apply absolute top-3 left-3 font-display text-[10px] tracking-heading uppercase bg-brand-tan text-brand-text/65 px-2.5 py-1 rounded-sm;
     }
 
     .btn-primary {
-        @apply bg-brand-primary text-white font-medium px-8 py-3.5 rounded-full transition hover:bg-brand-text shadow-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg;
+        @apply inline-flex items-center justify-center bg-brand-primary text-white font-display text-xs uppercase tracking-heading px-8 py-3.5 rounded-lg transition hover:bg-black shadow-pill focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg;
     }
 
     .btn-pill-white {
-        @apply bg-white text-brand-primary font-semibold px-10 py-4 rounded-full shadow-pill transition hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2;
+        @apply bg-white text-brand-primary font-display text-xs uppercase tracking-heading px-10 py-4 rounded-lg border border-brand-border shadow-luxury transition hover:border-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center px-6 py-3.5 font-display text-xs uppercase tracking-heading border border-brand-border rounded-lg text-brand-text hover:border-brand-primary hover:text-brand-primary transition;
     }
 
     .btn-icon-circle {
-        @apply w-11 h-11 rounded-full bg-white shadow-luxury flex items-center justify-center text-brand-text hover:text-brand-text transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg;
+        @apply w-10 h-10 rounded-full bg-white border border-brand-border flex items-center justify-center text-brand-text hover:border-brand-primary hover:text-brand-primary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg;
     }
 
     .btn-icon-circle-dark {
-        @apply w-11 h-11 rounded-full bg-brand-primary text-white shadow-pill flex items-center justify-center hover:bg-brand-text transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2;
+        @apply w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center hover:bg-black transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2;
     }
 
     .section-label {
-        @apply text-xs font-semibold tracking-[0.2em] uppercase text-brand-text/75;
+        @apply font-display text-xs font-normal tracking-heading uppercase text-brand-secondary;
     }
 
     .section-title {
-        @apply font-display text-2xl md:text-3xl lg:text-4xl font-semibold text-brand-text tracking-tight;
+        @apply font-display text-xl md:text-2xl font-normal text-brand-text uppercase tracking-heading;
     }
 
     .section-link {
-        @apply text-sm text-brand-text/50 hover:text-brand-text transition underline-offset-4 hover:underline;
+        @apply font-display text-xs uppercase tracking-heading text-brand-primary hover:opacity-70 transition underline-offset-4 hover:underline;
+    }
+
+    .section-tabs {
+        @apply flex items-center gap-6 border-b border-brand-border mb-8;
+    }
+
+    .section-tab {
+        @apply relative pb-3 font-display text-xs uppercase tracking-heading text-brand-secondary hover:text-brand-text transition;
+    }
+
+    .section-tab[aria-selected="true"],
+    .section-tab.is-active {
+        @apply text-brand-text;
+    }
+
+    .section-tab[aria-selected="true"]::after,
+    .section-tab.is-active::after {
+        content: '';
+        @apply absolute left-0 right-0 -bottom-px h-0.5 bg-brand-primary;
     }
 
     .price-badge {
-        @apply inline-block bg-brand-primary text-white text-sm font-semibold px-4 py-1.5 rounded-full;
+        @apply inline-block bg-brand-primary text-white text-sm font-semibold px-4 py-1.5 rounded-lg tracking-body;
     }
 
     .input-field {
-        @apply border border-brand-text/15 bg-white px-4 py-2.5 text-brand-text placeholder:text-brand-text/40 focus:border-brand-text/30 focus:ring-2 focus:ring-brand-secondary/20 focus:outline-none transition;
+        @apply border border-brand-border bg-white px-4 py-2.5 text-brand-text placeholder:text-brand-secondary focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/10 focus:outline-none transition rounded-lg tracking-body;
     }
 
     .bottom-nav {
-        @apply fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-white rounded-full shadow-pill px-1.5 py-1.5 flex items-center gap-0.5 md:hidden;
+        @apply fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-white rounded-full shadow-luxury-lg px-2 py-1.5 flex items-center gap-0.5 md:hidden border border-brand-border;
     }
 
     .bottom-nav-item {
-        @apply relative flex flex-col items-center justify-center w-14 h-12 rounded-full text-brand-text/65 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2;
+        @apply relative flex flex-col items-center justify-center w-14 h-12 rounded-full text-brand-secondary transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2;
     }
 
     .bottom-nav-item.active {
-        @apply bg-brand-primary text-white ring-1 ring-brand-secondary/50;
+        @apply bg-brand-primary text-white;
     }
 
     .bottom-nav-item.active .bottom-nav-label {
@@ -208,11 +264,11 @@
     }
 
     .bottom-nav-label {
-        @apply text-[9px] tracking-wide mt-0.5 leading-none text-brand-text/75;
+        @apply font-display text-[9px] tracking-heading uppercase mt-0.5 leading-none text-brand-secondary;
     }
 
     .buy-bar {
-        @apply fixed left-0 right-0 z-40 bg-brand-primary rounded-t-4xl px-6 py-4 flex items-center justify-between gap-4 md:rounded-full;
+        @apply fixed left-0 right-0 z-40 bg-brand-text rounded-t-lg px-6 py-4 flex items-center justify-between gap-4 md:rounded-lg;
     }
 
     .buy-bar-mobile {
@@ -223,32 +279,28 @@
         @apply buy-bar md:sticky md:top-24 md:relative md:mt-0;
     }
 
-    .crown-watermark {
-        @apply absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.07];
-    }
-
     .toast-container {
         @apply fixed top-20 inset-x-4 z-[60] md:inset-x-auto md:right-6 md:max-w-sm space-y-2;
     }
 
     .toast {
-        @apply card-luxury px-4 py-3 flex items-start gap-3 shadow-pill text-sm;
+        @apply bg-white border border-brand-border rounded-lg px-4 py-3 flex items-start gap-3 shadow-luxury-lg text-sm;
     }
 
     .toast-success {
-        @apply border-l-4 border-brand-accent;
+        @apply border-l-4 border-brand-primary;
     }
 
     .toast-error {
-        @apply border-l-4 border-red-600;
+        @apply border-l-4 border-brand-sale;
     }
 
     .qty-stepper {
-        @apply flex items-center gap-1 rounded-full bg-brand-bg border border-brand-text/10 p-1;
+        @apply flex items-center gap-1 rounded-lg bg-brand-tan border border-brand-border p-1;
     }
 
     .qty-btn {
-        @apply w-10 h-10 min-w-[44px] min-h-[44px] rounded-full flex items-center justify-center text-lg font-medium hover:bg-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary;
+        @apply w-10 h-10 min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center text-lg font-medium hover:bg-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary;
     }
 
     .qty-value {
@@ -256,11 +308,11 @@
     }
 
     .spec-list > div {
-        @apply grid grid-cols-2 gap-4 border-b border-brand-text/5 last:border-0;
+        @apply grid grid-cols-2 gap-4 border-b border-brand-border last:border-0;
     }
 
     .spec-list dt {
-        @apply text-brand-text/50 py-3;
+        @apply text-brand-secondary py-3;
     }
 
     .spec-list dd {
@@ -268,18 +320,55 @@
     }
 
     .nav-desktop-link {
-        @apply text-xs uppercase tracking-[0.15em] text-brand-text/60 hover:text-brand-text transition hidden lg:inline-block;
+        @apply font-display text-xs uppercase tracking-heading text-brand-text/80 hover:text-brand-text transition hidden xl:inline-block;
     }
 
     .pull-quote {
-        @apply font-display text-2xl md:text-3xl lg:text-4xl leading-snug text-brand-text;
+        @apply font-display text-xl md:text-2xl lg:text-3xl leading-snug text-brand-text font-normal tracking-normal;
     }
 
     .product-description p {
-        @apply mb-3 last:mb-0;
+        @apply mb-3 last:mb-0 tracking-body;
     }
 
     .product-description strong {
-        @apply font-semibold text-brand-text/85;
+        @apply font-semibold text-brand-text;
+    }
+
+    .logo-wordmark {
+        @apply font-display text-lg md:text-xl font-normal uppercase tracking-heading text-brand-text;
+    }
+
+    .logo-wordmark span {
+        @apply text-brand-primary;
+    }
+
+    .store-logo {
+        @apply inline-flex items-center leading-none;
+    }
+
+    .store-logo img {
+        @apply block h-9 w-auto;
+    }
+
+    .newsletter-band {
+        @apply bg-brand-text text-white px-5 py-14 md:py-20;
+    }
+
+    .newsletter-band input {
+        @apply flex-1 min-w-0 rounded-lg border-0 bg-white/10 px-4 py-3 text-sm text-white placeholder-white/50 focus:ring-2 focus:ring-white/40 focus:outline-none tracking-body;
+    }
+
+    .newsletter-band button {
+        @apply shrink-0 rounded-lg bg-white text-brand-text font-display text-xs uppercase tracking-heading px-6 py-3 hover:bg-brand-tan transition;
+    }
+
+    .product-rail {
+        @apply flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth;
+        scrollbar-width: thin;
+    }
+
+    .product-rail > * {
+        @apply snap-start shrink-0 w-[46%] sm:w-[32%] md:w-[23%];
     }
 }

@@ -27,7 +27,8 @@ class CartController extends Controller
             return back()->with('error', 'This product is out of stock.');
         }
 
-        $this->cartService->add($product, $request->integer('quantity', 1));
+        $quantity = $request->integer('quantity', 1);
+        $this->cartService->add($product, $quantity);
 
         if ($request->wantsJson()) {
             $cart = $this->cartService->getCart();
@@ -38,7 +39,21 @@ class CartController extends Controller
             ]);
         }
 
-        return back()->with('success', 'Added to cart.');
+        return back()
+            ->with('success', 'Added to cart.')
+            ->with('ga_events', [[
+                'name' => 'add_to_cart',
+                'params' => [
+                    'currency' => config('store.currency'),
+                    'value' => (float) $product->effective_price * $quantity,
+                    'items' => [[
+                        'item_id' => (string) $product->id,
+                        'item_name' => $product->name,
+                        'price' => (float) $product->effective_price,
+                        'quantity' => $quantity,
+                    ]],
+                ],
+            ]]);
     }
 
     public function update(Request $request, CartItem $item)

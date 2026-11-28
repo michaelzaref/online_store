@@ -6,6 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ config('store.name', 'Elite Store') }}</title>
+        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=playfair-display:400,500,600,700|inter:300,400,500,600" rel="stylesheet" />
@@ -15,7 +16,9 @@
     <body class="font-sans antialiased">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-brand-bg">
             <div>
-                <a href="/" class="font-display text-3xl font-bold text-brand-secondary">{{ config('store.name') }}</a>
+                <a href="/" class="inline-flex" aria-label="{{ config('store.name') }} home">
+                    <img src="{{ asset('images/elite-store-logo.svg') }}" alt="{{ config('store.name') }}" width="200" height="46" class="h-10 w-auto" decoding="async">
+                </a>
             </div>
 
             <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg border border-brand-text/10">

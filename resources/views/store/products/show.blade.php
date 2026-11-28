@@ -179,3 +179,25 @@
     @endif
 </div>
 @endsection
+
+@push('scripts')
+@if(config('analytics.measurement_id'))
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    if (typeof gaEvent !== 'function') return;
+    gaEvent('view_item', {
+        currency: @json(config('store.currency')),
+        value: {{ (float) $product->effective_price }},
+        items: [{
+            item_id: @json((string) $product->id),
+            item_name: @json($product->name),
+            @if($product->brand)item_brand: @json($product->brand->name),@endif
+            @if($product->category)item_category: @json($product->category->name),@endif
+            price: {{ (float) $product->effective_price }},
+            quantity: 1,
+        }],
+    });
+});
+</script>
+@endif
+@endpush
